@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭТОДУБ | Паблик-арт и МАФ из дуба</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FFFFFF; 
+            --header-bg: #F8F8F8; 
+            --text-dark: #1A1A1A; 
+            --text-light: #555555; 
+            --accent-color: #0EA5E9; 
+            --accent-hover: #0284C7; 
+            --border-color: #EAEAEA; 
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; padding: 0; 
+            color: var(--text-dark); 
+            background-color: var(--bg-color); 
+            line-height: 1.7; 
+        }
+        
+        h1, h2, h3 { 
+            font-family: 'Raleway', sans-serif; 
+            font-weight: 300; 
+            color: var(--text-dark); 
+            line-height: 1.2;
+            letter-spacing: -0.5px; 
+            margin-top: 0; 
+        }
+        
+        strong { font-weight: 600; color: var(--text-dark); }
+        a { color: var(--accent-color); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        a:hover { color: var(--accent-hover); }
+
+        /* Шапка */
+        header { 
+            background-color: var(--header-bg); 
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 12px 5%; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 100; 
+            flex-wrap: wrap; gap: 15px;
+        }
+        
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .logo { font-family: 'Raleway', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--text-dark); }
+        .logo .bold-part { font-weight: 700; } 
+        .logo .thin-part { font-weight: 300; font-size: 18px; color: #777777; }
+
+        .header-contacts { display: flex; align-items: center; gap: 25px; }
+        .phone-link { font-weight: 500; font-size: 1.1em; color: var(--text-dark); }
+        
+        .social-btns { display: flex; gap: 15px; }
+        .social-btns a {
+            font-size: 1.1em; font-weight: 600; color: var(--text-dark);
+            text-decoration: underline; text-underline-offset: 4px;
+            text-decoration-thickness: 1px; text-decoration-color: #999;
+            transition: all 0.3s;
+        }
+        .social-btns a:hover { color: var(--accent-color); text-decoration-color: var(--accent-color); }
+
+        /* Секции (Десктоп) */
+        .slide-section {
+            padding: 80px 5%; max-width: 1200px; margin: 0 auto;
+            display: flex; 
+            align-items: stretch; /* РАСТЯГИВАЕМ БЛОКИ НА ОДНУ ВЫСОТУ */
+            gap: 60px;
+        }
+        .slide-section:nth-of-type(even) { flex-direction: row-reverse; }
+        
+        .slide-content { 
+            flex: 1; 
+            display: flex;
+            flex-direction: column; /* Позволяет прижать подпись к низу */
+            text-align: left; /* ВСЁ СТРОГО ПО ЛЕВОМУ КРАЮ */
+        }
+
+        /* Списки и плашки */
+        .slide-content ul {
+            display: block;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .slide-content .five-e-list {
+            display: grid; 
+            padding-left: 0;
+            margin-top: 10px;
+        }
+        
+        /* Подпись сбоку под текстом (Десктоп) */
+        .side-caption {
+            margin-top: auto; /* ЖЕСТКО ПАДАЕТ НА САМОЕ ДНО КАРТИНКИ */
+            padding-top: 20px;
+            font-size: 0.85em;
+            color: #777;
+            font-style: italic;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide-image { 
+            flex: 1; 
+            position: relative; 
+            border-radius: 4px; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            aspect-ratio: 1 / 1.618; 
+            max-width: 380px; 
+            margin: 0;
+            overflow: hidden; 
+            background-color: #fff; 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Слайдер */
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 0;
+            width: 100%;
+            height: 100%; 
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }
+        .slider-container::-webkit-scrollbar { display: none; }
+        
+        .slide-item {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Стрелки */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0; 
+            transition: opacity 0.3s ease, background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: #FFFFFF;
+        }
+
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+        .slide-image:hover .nav-btn { opacity: 1; }
+
+        .slide-content h1 { font-size: 3.5em; margin-bottom: 20px; }
+        .slide-content h2 { font-size: 2.6em; margin-bottom: 20px; }
+        .slide-content p { font-size: 1.1em; color: var(--text-light); margin-bottom: 15px; }
+        
+        .process-list { list-style: none; padding-left: 0; }
+        .process-list li { margin-bottom: 12px; font-size: 1.1em; color: var(--text-light); }
+
+        .five-e-list {
+            list-style: none; padding: 0; margin: 20px 0;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+        }
+        .five-e-list li { font-size: 1em; color: var(--text-light); position: relative; padding-left: 20px; }
+        .five-e-list li::before { content: '•'; color: var(--accent-color); font-size: 1.5em; position: absolute; left: 0; top: -5px; }
+        .five-e-list strong { display: block; margin-bottom: 2px; }
+
+        .mobile-title-overlay { display: none; }
+
+        .inline-prices {
+            background: rgba(14, 165, 233, 0.05); 
+            padding: 20px; border-left: 3px solid var(--accent-color);
+            margin-top: 25px; border-radius: 0 4px 4px 0;
+            display: inline-block;
+        }
+        .inline-prices p { margin-bottom: 5px; font-size: 1em; color: var(--text-dark); }
+        .inline-prices strong { color: var(--accent-color); }
+
+        /* ========================================= */
+        /* МОБИЛЬНАЯ ВЕРСИЯ */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; padding-bottom: 20px; }
+            .logo-container { justify-content: center; }
+            
+            .slide-section, .slide-section:nth-of-type(even) { 
+                flex-direction: column; 
+                padding: 40px 0; 
+                gap: 30px;
+                align-items: stretch; 
+            }
+            
+            .slide-image { 
+                width: 100%; 
+                border-radius: 0; 
+                box-shadow: none; 
+                aspect-ratio: 1 / 1.618; 
+                max-width: 100%; 
+                margin: 0;
+            }
+            
+            .slide-image::after {
+                content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+                height: 60%; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+                pointer-events: none;
+            }
+            
+            .side-caption { display: none; }
+            .nav-btn { display: none; }
+            
+            .slide-content { 
+                padding: 0 20px; 
+                background-color: var(--bg-color); 
+                width: 90%; 
+                text-align: left; 
+            }
+            
+            .slide-content h1, .slide-content h2 { display: none; }
+            
+            .mobile-title-overlay {
+                display: block; position: absolute; bottom: 30px; left: 20px; right: 20px;
+                z-index: 10; text-align: center;
+            }
+            .mobile-title-overlay h1, .mobile-title-overlay h2 {
+                color: #FFFFFF; 
+                font-size: 2.2em; 
+                margin: 0; 
+                text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            }
+            
+            .inline-prices { text-align: left; }
+            .five-e-list { grid-template-columns: 1fr; }
+        }
+
+        /* Подвал */
+        footer { 
+            background-color: var(--header-bg); border-top: 1px solid var(--border-color);
+            color: var(--text-dark); text-align: center; padding: 70px 20px 50px; 
+        }
+        footer h2 { color: var(--text-dark); font-weight: 300; font-size: 2.4em; margin-bottom: 15px; }
+        footer .footer-subtext { color: var(--text-light); max-width: 600px; margin: 0 auto 30px; font-size: 1.1em; }
+        footer .phone { font-size: 1.6em; margin-top: 20px; font-weight: 500; color: var(--text-dark); letter-spacing: 1px;}
+        
+        footer .social-btns { justify-content: center; margin-bottom: 20px;}
+        footer .social-btns a { color: var(--text-dark); text-decoration-color: #999; }
+        footer .social-btns a:hover { color: var(--accent-color); text-decoration-color: var(--accent-color); }
+        
+        .footer-bottom-text { margin-top: 50px; font-size: 0.9em; color: #888; }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- БЛОК РЕДАКТИРОВАНИЯ (МЕНЯЙТЕ ТЕКСТ И ФАЙЛЫ ЗДЕСЬ) -->
+    <!-- ===================================================================== -->
+    <script>
+        const siteData = [
+            {
+                title: "Паблик-арт и МАФ из дуба",
+                isFirst: true, 
+                content: `
+                    <p>Функциональные объекты для территорий: кафе, глэмпинги, эко-тропы, частные участки. От лавки до скульптуры.</p>
+                    <p><strong>Закажите сейчас — к весне будет готово.</strong></p>
+                `,
+                images: [
+                    { src: "1_1-lodka-volochek.jpg", caption: "Лодка с герба города, Вышний Волочёк" },
+                    { src: "1_2.jpg", caption: "Детали конструкции и тактильные элементы" },
+                    { src: "1_3.jpg", caption: "Объект в вечерней подсветке" },
+                    { src: "1_4.jpg", caption: "Вид с другого ракурса" },
+                    { src: "1_5.jpg", caption: "Взаимодействие с посетителями" }
+                ]
+            },
+            {
+                title: "Осенью закажи — весной открывай",
+                content: `
+                    <p>Пока есть время до сезона, мы можем спроектировать и изготовить объект без спешки. В сезон будет не до стройки. Закажите сейчас — к весне будет готово и начнёт привлекать гостей.</p>
+                    <p><strong>Кому подходит:</strong> глэмпинги, турбазы, парки, частные участки.</p>
+                `,
+                images: [
+                    { src: "2_1-kacheli-istra.jpg", caption: "Апрельский монтаж под Яхромой" },
+                    { src: "2_2.jpg", caption: "Процесс сборки на объекте" },
+                    { src: "2_3.jpg", caption: "Подготовка основания" },
+                    { src: "2_4.jpg", caption: "Работа с деревом на месте" },
+                    { src: "2_5.jpg", caption: "Установка элементов качелей" }
+                ]
+            },
+            {
+                title: "Почему дуб?",
+                content: `
+                    <p>Дуб идеален для уличных объектов. В древесине высокое содержание дубильных веществ, которые препятствуют развитию микроорганизмов. Столбы даже без обработки стоят во влажном климате десятилетиями.</p>
+                    <p>Мы сотрудничаем с лесозаготовителями: помогаем организовывать посадки сеянцев взамен выпиленных и получаем брёвна на материал дешевле хвои. <strong>И это дуб</strong> — настоящий, из воронежских лесов, которые сажал ещё <strong>Пётр I</strong>. У многих изделий есть вариант <strong>«Дикий»</strong> — необработанный дуб, который через несколько лет становится серым и шелковистым.</p>
+                    <p><strong>Наш стиль и материалы:</strong> европейский минимализм и эко-подход. Используем нецилиндрованное бревно, природные формы, близость к естественным цветам. Материалы — дуб и нержавейка.</p>
+                `,
+                images: [
+                    { src: "3_1-brevno-dub.jpg", caption: "Острогожский дуб-тонкомер" },
+                    { src: "3_2.jpg", caption: "Отбор качественной древесины" },
+                    { src: "3_3.jpg", caption: "Текстура массива дуба" },
+                    { src: "3_4.jpg", caption: "Заготовка бревна для скульптуры" },
+                    { src: "3_5.jpg", caption: "Естественная фактура материала" }
+                ]
+            },
+            {
+                title: "Мастерская «ЭТОДУБ»",
+                content: `
+                    <p>Художник-конструктор. Соединяю инженерный расчет и современное искусство.</p>
+                    <p>Образование: матфизика СПбГУ, Институт ПРО АРТЕ и École des Beaux-Arts (Париж). Опыт в дизайне («Культура», MTV Russia) и современном искусстве (Московские и международные биеннале, Третьяковская галерея, ММОМА).</p>
+                    <p><strong>Пять «Э» — это наш принцип:</strong></p>
+                    <ul class="five-e-list">
+                        <li><strong>Эргономика</strong> — удобно телу.</li>
+                        <li><strong>Экология</strong> — честные материалы.</li>
+                        <li><strong>Этология</strong> — игра и коммуникация.</li>
+                        <li><strong>Экономия</strong> — разумная цена и долговечность.</li>
+                        <li><strong>Этика</strong> — уважение к человеку.</li>
+                    </ul>
+                `,
+                images: [
+                    { src: "4_1-shary-master.jpg", caption: "Скульптуры насекомых для экотропы в Мордовии" },
+                    { src: "4_2.jpg", caption: "Процесс создания формы" },
+                    { src: "4_3.jpg", caption: "Работа с крупными объемами" },
+                    { src: "4_4.jpg", caption: "Шлифовка деталей" },
+                    { src: "4_5.jpg", caption: "Готовые элементы в мастерской" }
+                ]
+            },
+            {
+                title: "Линейка объектов",
+                content: `
+                    <p>От концептуальных арт-объектов к функциональной инфраструктуре. У нас широкий диапазон: указатели, лавки, уличная мебель, беседки, порталы, садовая скульптура из бревна и бруса.</p>
+                    <p><strong>Качели</strong> — более 10 вариантов: от простых одноместных до больших семейных с навесом и сетками. Игровые площадки для детей и взрослых: тематические, от лазалки до крепости.</p>
+                `,
+                images: [
+                    { src: "5_1-turniki-komandory.jpg", caption: "Турники в Бухте Буян, национальный парк Командорские острова" },
+                    { src: "5_2.jpg", caption: "Спортивные элементы на природе" },
+                    { src: "5_3.jpg", caption: "Уличная мебель" },
+                    { src: "5_4.jpg", caption: "Смотровая площадка" },
+                    { src: "5_5.jpg", caption: "Элементы благоустройства" }
+                ]
+            },
+            {
+                title: "Для частного участка",
+                content: `
+                    <p>Массивно, добротно, долговечно. Природно, из цельного дуба, без пластика и фанеры. Монтаж с выездом по России.</p>
+                    <p>Беседки и навесы. Качели достаточной высоты. Детские площадки и домики на дереве. Уличная мебель и садовые скульптуры — для уюта.</p>
+                    <p><em>«Площадка супер! Дети в восторге! Человек с большой фантазией, любит свое дело» — Надежда, <a href="https://vk.ru/wall-217980543_185" target="_blank">отзыв</a>.</em></p>
+                `,
+                images: [
+                    { src: "6_1-kacheli-podmoskove.jpg", caption: "Качели в Подмосковье" },
+                    { src: "6_2.jpg", caption: "Беседка из массива дуба" },
+                    { src: "6_3.jpg", caption: "Детская площадка с башней" },
+                    { src: "6_4.jpg", caption: "Садовые скульптуры" },
+                    { src: "6_5.jpg", caption: "Уличная мебель для зоны отдыха" }
+                ]
+            },
+            {
+                title: "Для глэмпингов и турбаз",
+                content: `
+                    <p>Входные группы, смотровые площадки, арт-объекты, беседки, элементы туристической инфраструктуры. <strong>Скульптуры животных</strong> — любое четвероногое существо: конь, корова, медведь, слон, орёл.</p>
+                    <p>Это <strong>точка притяжения</strong> и одновременно функциональный объект. Работаем с ООПТ и музеями-заповедниками. Можем взять на себя всю экотропу.</p>
+                `,
+                images: [
+                    { src: "7_1-mamont-glamping.jpg", caption: "Мамонт без шерсти в Белом Колодце, Воронеж" },
+                    { src: "7_2.jpg", caption: "Входная группа для глэмпинга" },
+                    { src: "7_3.jpg", caption: "Смотровая площадка" },
+                    { src: "7_4.jpg", caption: "Объект-символ территории" },
+                    { src: "7_5.jpg", caption: "Функциональный арт-объект" }
+                ]
+            },
+            {
+                title: "Для парков и городов",
+                content: `
+                    <p>Паблик-арт, смотровые площадки, детские площадки с историей. Сохраняем наследие: встраиваем существующие фрагменты в новую среду. Добавляем интерактив — голосовые помощники, свет, звук, датчики.</p>
+                    <p>Проектируем с учётом безопасности. Работаем с грантами и бюджетными процедурами. Каждый объект привязан к локальной истории и смыслу места.</p>
+                `,
+                images: [
+                    { src: "8_1-lodka-park.jpg", caption: "Лодка с герба города, Вышний Волочёк" },
+                    { src: "8_2.jpg", caption: "Детская площадка с историей" },
+                    { src: "8_3.jpg", caption: "Интерактивные элементы в парке" },
+                    { src: "8_4.jpg", caption: "Благоустройство общественной зоны" },
+                    { src: "8_5.jpg", caption: "Паблик-арт в городской среде" }
+                ]
+            },
+            {
+                title: "Детские площадки",
+                content: `
+                    <p>Делаем нетиповые детские площадки и игровые объекты для детей и взрослых: спортивные, научные, исторические. От простой лазалки из брёвен в коре до большой крепости с интерактивом.</p>
+                    <p>Мы не делаем «квадрат с горкой». Мы делаем место, где ребёнок становится <strong>героем</strong>: лазает, исследует, играет. Дорожка — не просто маршрут, а путь испытания.</p>
+                `,
+                images: [
+                    { src: "9_1-krepost-divnolen.jpg", caption: "Маяцкая крепость, ГМЗ „Дивногорье“" },
+                    { src: "9_2.jpg", caption: "Тематическая лазалка" },
+                    { src: "9_3.jpg", caption: "Элементы для активных игр" },
+                    { src: "9_4.jpg", caption: "Безопасные конструкции из дерева" },
+                    { src: "9_5.jpg", caption: "Интерактивные зоны для детей" }
+                ]
+            },
+            {
+                title: "Объекты-символы",
+                content: `
+                    <p>Скульптуры животных, смотровые площадки, арт-объекты. Это не «вау-пузырь» современного искусства, а реальная локальная идентичность: объект что-то значит для места и одновременно работает.</p>
+                    <p>Это <strong>современный памятник</strong> — не бронза на постаменте, а место, где живут люди. Он соединяет символ и функцию: становится точкой притяжения и туристическим магнитом.</p>
+                    <p><a href="https://t.me/dikodub/609" target="_blank">Видео о Буянском песце («Вести Камчатка»)</a></p>
+                `,
+                images: [
+                    { src: "10_1-pesec-komandory.jpg", caption: "Буянский песец, остров Беринга" },
+                    { src: "10_2.jpg", caption: "Скульптура из плавника" },
+                    { src: "10_3.jpg", caption: "Вид на бухту Буян" },
+                    { src: "10_4.jpg", caption: "Функциональные элементы внутри скульптуры" },
+                    { src: "10_5.jpg", caption: "Объект, вписанный в природный ландшафт" }
+                ]
+            },
+            {
+                title: "Спроектируем и построим",
+                content: `
+                    <p>Если задача требует нестандартных форм, инженерии или интерактива — разрабатываем проект целиком. Делаем визуализации, планы и презентации. Разрабатываем эскизы и 3D под вашу территорию: привязка к локальной истории, смыслу места и вашему бренду.</p>
+                    <p>Дуб остаётся лицом объекта, но конструкция может быть любой сложности. От эскиза до монтажа — один ответственный.</p>
+                    <p><a href="https://vk.ru/wall-241000597_30" target="_blank">Полная концепция «Поляны сказок»</a></p>
+                `,
+                images: [
+                    { src: "11_1-shuka-tanais.jpg", caption: "Щука для „Поляны сказок“ - принятый эскиз, парк Танаис, Воронеж" },
+                    { src: "11_2.jpg", caption: "Фрезеровка ЧПУ и зеркальная нержавейка" },
+                    { src: "11_3.jpg", caption: "Интеграция голосового помощника" },
+                    { src: "11_4.jpg", caption: "Эскиз объекта в парковой среде" },
+                    { src: "11_5.jpg", caption: "Сказочный персонаж в современном исполнении" }
+                ]
+            },
+            {
+                title: "Экология и гранты",
+                content: `
+                    <p><strong>Ресайкл-арт:</strong> работаем с природными материалами. Объекты из валежника, сухостоя, плавника. Восстанавливаем лес: высадили более 120 000 дубов. Есть экологическая линейка — <strong>«Дикий дуб»</strong>.</p>
+                    <p>Опыт с грантами: Фонд Потанина, Президентский фонд природы и др. Если вы подаёте заявку — можем быть подрядчиком (проектирование и производство).</p>
+                `,
+                images: [
+                    { src: "12_1-baba-maslenyca.jpg", caption: "Брёвна из дуба-валежника, крепость из мела. Грант Фонда Потанина" },
+                    { src: "12_2.jpg", caption: "Ресайкл-арт для эко-стенда" },
+                    { src: "12_3.jpg", caption: "Использование сухостоя и плавника" },
+                    { src: "12_4.jpg", caption: "Лаборатория экостроительства" },
+                    { src: "12_5.jpg", caption: "Восстановление леса: высажено >120 000 дубов" }
+                ]
+            },
+            {
+                title: "Концепты и призовые проекты",
+                content: `
+                    <p>Наши объекты — это не просто МАФы, а скульптуры, которые решают коммуникативные задачи и становятся символами мест. Многие из них отмечены на профессиональных конкурсах.</p>
+                    <p><strong>МТК (Микроскоп):</strong> 1-е место в Новосибирске. Огромная лазалка 8 м с лекционным залом внутри.</p>
+                    <p><strong>Дуб Пушкина:</strong> 2-е место на ВДНХ. Тактильная скульптура с аудиосказками и скалодромом.</p>
+                    <p><strong>Stone Tower (Тура):</strong> Место для офисной разгрузки. Многоуровневая скамейка, турники, гамаки и смотровая площадка.</p>
+                `,
+                images: [
+                    { src: "13_1.jpg", caption: "1" },
+                    { src: "13_2.jpg", caption: "2" },
+                    { src: "13_3.jpg", caption: "3" },
+                    { src: "13_4.jpg", caption: "4" },
+                    { src: "13_5.jpg", caption: "5" }
+                ]
+            },
+            {
+                title: "Свет, энергия и высокие технологии",
+                content: `
+                    <p>Мы умеем работать не только с деревом, но и с современной инженерией, светом и экологией. Создаем мультисезонные объекты, которые вырабатывают энергию и взаимодействуют с человеком.</p>
+                    <p><strong>Тригогриб:</strong> Динамо-машина-танцплощадка и «грибной бетон» из мицелия. Архитектура будущего.</p>
+                    <p><strong>Памятник Чайковскому:</strong> Светомузыкальный фонтан-сцена из 9 тысяч полимерных блоков. Визуализация «Лебединого озера».</p>
+                    <p><strong>Гейзер:</strong> Мультисезонный фонтан с сенсорным управлением. Зимой превращается в ледяные скульптуры.</p>
+                `,
+                images: [
+                    { src: "14_1.jpg", caption: "1" },
+                    { src: "14_2.jpg", caption: "2" },
+                    { src: "14_3.jpg", caption: "3" },
+                    { src: "14_4.jpg", caption: "4" },
+                    { src: "14_5.jpg", caption: "5" }
+                ]
+            },
+            {
+                title: "Как мы работаем",
+                content: `
+                    <ul class="process-list">
+                        <li><strong>1. Заявка и бриф.</strong> Созвон или переписка. Ответим в течение дня.</li>
+                        <li><strong>2. Эскиз и смета.</strong> Показываем концепцию и точную стоимость. КП за 1 день.</li>
+                        <li><strong>3. Договор и предоплата.</strong> Фиксируем сроки, объём и цену. 3D-визуализация. Предоплата 50–70%.</li>
+                        <li><strong>4. Производство.</strong> Срок от 7 дней до 2 месяцев. Присылаем фотоотчёты с этапов.</li>
+                        <li><strong>5. Монтаж и сдача.</strong> Привозим, собираем, подписываем акт.</li>
+                        <li><strong>6. Гарантия и сервис.</strong> Гарантия 3 года на конструкцию и монтаж.</li>
+                    </ul>
+                `,
+                images: [
+                    { src: "15_1-process-komandory.jpg", caption: "Монтаж Буянского Песца на Командорах" },
+                    { src: "15_2.jpg", caption: "Сборка каркаса" },
+                    { src: "15_3.jpg", caption: "Фотоотчет с этапов работ" },
+                    { src: "15_4.jpg", caption: "Установка элементов" },
+                    { src: "15_5.jpg", caption: "Подготовка к сдаче объекта" }
+                ]
+            },
+            {
+                title: "Обсудим ваш проект",
+                content: `
+                    <p>Расскажите о задаче — найдём решение. Пришлите фото участка или референс — в ответ пришлём 3D-эскиз и смету.</p>
+                    <p>Проекты, фото и видео процесса — в Telegram и ВКонтакте. От эскиза до монтажа — один ответственный. Работаем официально.</p>
+                    <div class="inline-prices">
+                        <p><strong>Ориентиры по стоимости:</strong></p>
+                        <p>Скамейки — от 15 000 ₽ | Качели — от 100 000 ₽</p>
+                        <p>Скульптуры — от 300 000 ₽ | Площадки — от 500 000 ₽</p>
+                    </div>
+                `,
+                images: [
+                    { src: "16_1-trushevsky-master.jpg", caption: "Монтаж универсальной площадки в Истринском районе" },
+                    { src: "16_2.jpg", caption: "Художник-конструктор Илья" },
+                    { src: "16_3.jpg", caption: "Работа над новым проектом" },
+                    { src: "16_4.jpg", caption: "В мастерской" },
+                    { src: "16_5.jpg", caption: "ЭТОДУБ 2026-2027" }
+                ]
+            }
+        ];
+    </script>
+    <!-- ===================================================================== -->
+    <!-- КОНЕЦ БЛОКА РЕДАКТИРОВАНИЯ -->
+    <!-- ===================================================================== -->
+
+
+    <header>
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Логотип ЭТОДУБ" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo">
+                <span class="bold-part">ЭТОДУБ</span> <span class="thin-part">| Паблик-арт и МАФ из дуба</span>
+            </div>
+        </div>
+        
+        <div class="header-contacts">
+            <a href="tel:+79397700859" class="phone-link">+7 (939) 770-08-59</a>
+            <div class="social-btns">
+                <a href="https://t.me/dikodub" target="_blank">Tg ↗</a>
+                <a href="https://vk.ru/wall-241000597_30" target="_blank">Vk ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="app"></div>
+
+    <footer id="contacts">
+        <h2>Всегда рады новым проектам</h2>
+        <p class="footer-subtext">Напишите или позвоните нам. С удовольствием обсудим вашу территорию, предложим концепцию и рассчитаем смету. Воплотим в дереве то, что будет радовать десятилетиями.</p>
+        
+        <div class="social-btns">
+            <a href="https://t.me/dikodub" target="_blank">Tg ↗</a>
+            <a href="https://vk.ru/wall-241000597_30" target="_blank">Vk ↗</a>
+        </div>
+        
+        <p class="phone">+7 (939) 770-08-59</p>
+        
+        <div class="footer-bottom-text">
+            © ЭТОДУБ. Паблик-арт и МАФ из дуба.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const appContainer = document.getElementById('app');
+
+            // ГЕНЕРАЦИЯ БЛОКОВ
+            siteData.forEach((section, index) => {
+                const titleTag = section.isFirst ? 'h1' : 'h2';
+                const mobileTitleClass = section.isFirst ? 'h1' : 'h2';
+
+                let imagesHtml = '';
+                section.images.forEach(img => {
+                    imagesHtml += `
+                        <div class="slide-item" data-caption="${img.caption}">
+                            <img src="images/${img.src}" alt="${img.caption}" onerror="this.parentElement.remove()">
+                        </div>
+                    `;
+                });
+
+                const sectionHtml = `
+                    <div class="slide-section">
+                        <div class="slide-image">
+                            <button class="nav-btn prev-btn" aria-label="Предыдущее фото">❮</button>
+                            <button class="nav-btn next-btn" aria-label="Следующее фото">❯</button>
+                            <div class="slider-container auto-slide" id="slider-${index}">
+                                ${imagesHtml}
+                            </div>
+                            <div class="mobile-title-overlay"><${mobileTitleClass}>${section.title}</${mobileTitleClass}></div>
+                        </div>
+                        <div class="slide-content">
+                            <${titleTag}>${section.title}</${titleTag}>
+                            ${section.content}
+                            <!-- Подпись под текстом -->
+                            <div class="side-caption" id="caption-${index}"></div>
+                        </div>
+                    </div>
+                `;
+                
+                appContainer.innerHTML += sectionHtml;
+            });
+
+            // ЛОГИКА СЛАЙДЕРА И СИНХРОНИЗАЦИИ ПОДПИСЕЙ
+            const sliders = document.querySelectorAll('.auto-slide');
+
+            sliders.forEach((slider, index) => {
+                const prevBtn = slider.parentElement.querySelector('.prev-btn');
+                const nextBtn = slider.parentElement.querySelector('.next-btn');
+                const captionElement = document.getElementById(`caption-${index}`);
+                
+                // Функция обновления подписи
+                const updateCaption = () => {
+                    if (!captionElement) return;
+                    const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
+                    const activeSlide = slider.querySelectorAll('.slide-item')[activeIndex];
+                    
+                    if (activeSlide) {
+                        const captionText = activeSlide.getAttribute('data-caption');
+                        captionElement.innerText = captionText;
+                    }
+                };
+
+                // Инициализация первой подписи
+                setTimeout(updateCaption, 100);
+
+                // Обновление подписи при скролле (свайпе)
+                slider.addEventListener('scroll', updateCaption);
+
+                let slideTimer;
+
+                const startAutoSlide = () => {
+                    clearInterval(slideTimer); 
+                    setTimeout(() => {
+                        slideTimer = setInterval(() => {
+                            if (slider.querySelectorAll('.slide-item').length <= 1) return; 
+
+                            const slideWidth = slider.clientWidth; 
+                            let nextScroll = slider.scrollLeft + slideWidth;
+
+                            if (nextScroll >= slider.scrollWidth - slideWidth + 10) { 
+                                nextScroll = 0;
+                            }
+
+                            slider.scrollTo({
+                                left: nextScroll,
+                                behavior: 'smooth'
+                            });
+                            // Подпись обновится через событие scroll
+                        }, 4000); 
+                    }, 500);
+                };
+
+                const stopAutoSlide = () => {
+                    clearInterval(slideTimer);
+                };
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        stopAutoSlide();
+                        const slideWidth = slider.clientWidth;
+                        let newScroll = slider.scrollLeft - slideWidth;
+                        
+                        if (newScroll < -10) {
+                            newScroll = slider.scrollWidth - slideWidth;
+                        }
+
+                        slider.scrollTo({
+                            left: newScroll,
+                            behavior: 'smooth'
+                        });
+                        
+                        setTimeout(startAutoSlide, 5000); 
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        stopAutoSlide();
+                        const slideWidth = slider.clientWidth;
+                        let newScroll = slider.scrollLeft + slideWidth;
+                        
+                        if (newScroll >= slider.scrollWidth - slideWidth + 10) {
+                            newScroll = 0;
+                        }
+
+                        slider.scrollTo({
+                            left: newScroll,
+                            behavior: 'smooth'
+                        });
+
+                        setTimeout(startAutoSlide, 5000);
+                    });
+                }
+
+                startAutoSlide();
+
+                slider.addEventListener('mouseenter', stopAutoSlide);
+                slider.addEventListener('mouseleave', startAutoSlide);
+                
+                slider.addEventListener('touchstart', stopAutoSlide);
+                slider.addEventListener('touchend', () => {
+                    setTimeout(startAutoSlide, 3000);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
