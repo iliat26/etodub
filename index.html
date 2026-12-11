@@ -231,6 +231,15 @@
                 justify-content: center; 
                 width: 100%;
                 margin-bottom: 5px; 
+                align-items: center;
+                gap: 10px;
+            }
+            .logo { 
+                white-space: nowrap; 
+                font-size: 20px; 
+            }
+            .logo .thin-part { 
+                display: none; 
             }
             .header-contacts {
                 justify-content: center;
@@ -589,7 +598,7 @@
             <a href="tel:+79397700859" class="phone-link">+7 (939) 770-08-59</a>
             <div class="social-btns">
                 <a href="https://t.me/dikodub" target="_blank">Tg ↗</a>
-                <a href="https://vk.ru/wall-241000597_30" target="_blank">Vk ↗</a>
+                <a href="https://vk.ru/ekodub" target="_blank">Vk ↗</a>
             </div>
         </div>
     </header>
@@ -657,9 +666,6 @@
                 const nextBtn = slider.parentElement.querySelector('.next-btn');
                 const captionElement = document.getElementById(`caption-${index}`);
                 
-                // ПРИНУДИТЕЛЬНО СБРАСЫВАЕМ СКРОЛЛ В НАЧАЛО (К ПЕРВОЙ КАРТИНКЕ)
-                slider.scrollLeft = 0;
-
                 const updateCaption = () => {
                     if (!captionElement) return;
                     const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
@@ -670,6 +676,21 @@
                         captionElement.innerText = captionText;
                     }
                 };
+
+                // ПРИНУДИТЕЛЬНО СБРАСЫВАЕМ СКРОЛЛ В НАЧАЛО (К ПЕРВОЙ КАРТИНКЕ)
+                const resetToFirstSlide = () => {
+                    slider.scrollTo({ left: 0, top: 0, behavior: 'auto' });
+                    updateCaption();
+                };
+                resetToFirstSlide();
+                // Повторный сброс после загрузки каждой картинки и полной загрузки страницы,
+                // иначе обязательный scroll-snap уводит слайдер на произвольный кадр
+                slider.querySelectorAll('.slide-item img').forEach(img => {
+                    if (!img.complete) {
+                        img.addEventListener('load', resetToFirstSlide, { once: true });
+                    }
+                });
+                window.addEventListener('load', resetToFirstSlide);
 
                 setTimeout(updateCaption, 100);
                 slider.addEventListener('scroll', updateCaption);
