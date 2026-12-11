@@ -6,8 +6,8 @@
     <title>ЭТОДУБ | Паблик-арт и МАФ из дуба</title>
     
     <!-- ПОЛНЫЙ НАБОР ИКОНОК ДЛЯ ВСЕХ УСТРОЙСТВ -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192" href="images/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,31 +222,39 @@
         /* ========================================= */
         @media (max-width: 768px) {
             header { 
-                flex-direction: column; 
+                flex-direction: row; 
+                flex-wrap: nowrap;
                 text-align: center; 
-                padding: 15px 5%; 
-                gap: 15px; 
+                padding: 10px 3%; 
+                gap: 10px; 
             }
             .logo-container { 
-                justify-content: center; 
-                width: 100%;
-                margin-bottom: 5px; 
+                justify-content: flex-start; 
+                width: auto;
                 align-items: center;
-                gap: 10px;
+                gap: 8px;
             }
+            .logo-img { width: 34px; height: 34px; }
             .logo { 
                 white-space: nowrap; 
-                font-size: 20px; 
+                font-size: clamp(15px, 4.5vw, 20px); 
+                letter-spacing: 0.5px;
             }
             .logo .thin-part { 
                 display: none; 
             }
             .header-contacts {
-                justify-content: center;
-                width: 100%;
-                flex-direction: column;
-                gap: 15px;
+                width: auto;
+                flex-direction: row;
+                gap: 10px;
+                margin-left: auto;
             }
+            .phone-link { 
+                font-size: clamp(0.75em, 3.2vw, 1em); 
+                white-space: nowrap;
+            }
+            .social-btns { gap: 8px; }
+            .social-btns a { font-size: 0.9em; }
 
             .slide-section, .slide-section:nth-of-type(even) { 
                 flex-direction: column; 
@@ -378,7 +386,7 @@
             {
                 title: "Мастерская «ЭТОДУБ»",
                 content: `
-                    <p>Художник-конструктор. Соединяю инженерный расчет и современное искусство.</p>
+                    <p><strong>Илья Трушевский — основатель</strong>. Художник-конструктор. Соединяю инженерный расчет и современное искусство.</p>
                     <p>Образование: матфизика СПбГУ, Институт ПРО АРТЕ и École des Beaux-Arts (Париж). Опыт в дизайне («Культура», MTV Russia) и современном искусстве (Московские и международные биеннале, Третьяковская галерея, ММОМА).</p>
                     <p><strong>Пять «Э» — это наш принцип:</strong></p>
                     <ul class="five-e-list">
@@ -598,7 +606,7 @@
             <a href="tel:+79397700859" class="phone-link">+7 (939) 770-08-59</a>
             <div class="social-btns">
                 <a href="https://t.me/dikodub" target="_blank">Tg ↗</a>
-                <a href="https://vk.ru/ekodub" target="_blank">Vk ↗</a>
+                <a href="https://vk.com/ekodub" target="_blank">Vk ↗</a>
             </div>
         </div>
     </header>
@@ -611,7 +619,7 @@
         
         <div class="social-btns">
             <a href="https://t.me/dikodub" target="_blank">Tg ↗</a>
-            <a href="https://vk.ru/ekodub" target="_blank">Vk ↗</a>
+            <a href="https://vk.com/ekodub" target="_blank">Vk ↗</a>
         </div>
         
         <p class="phone">+7 (939) 770-08-59</p>
