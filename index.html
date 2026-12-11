@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЭТОДУБ | Паблик-арт и МАФ из дуба</title>
     
+ <!-- ПОЛНЫЙ НАБОР ИКОНОК ДЛЯ ВСЕХ УСТРОЙСТВ -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
@@ -33,7 +38,8 @@
             font-weight: 300; 
             color: var(--text-dark); 
             line-height: 1.2;
-            letter-spacing: -0.5px; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
             margin-top: 0; 
         }
         
@@ -54,7 +60,7 @@
         
         .logo-container { display: flex; align-items: center; gap: 15px; }
         .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
-        .logo { font-family: 'Raleway', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--text-dark); }
+        .logo { font-family: 'Raleway', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--text-dark); text-transform: none; }
         .logo .bold-part { font-weight: 700; } 
         .logo .thin-part { font-weight: 300; font-size: 18px; color: #777777; }
 
@@ -70,11 +76,11 @@
         }
         .social-btns a:hover { color: var(--accent-color); text-decoration-color: var(--accent-color); }
 
-        /* Секции (Десктоп) */
+        /* Секции */
         .slide-section {
             padding: 80px 5%; max-width: 1200px; margin: 0 auto;
             display: flex; 
-            align-items: stretch; /* РАСТЯГИВАЕМ БЛОКИ НА ОДНУ ВЫСОТУ */
+            align-items: stretch; 
             gap: 60px;
         }
         .slide-section:nth-of-type(even) { flex-direction: row-reverse; }
@@ -82,11 +88,11 @@
         .slide-content { 
             flex: 1; 
             display: flex;
-            flex-direction: column; /* Позволяет прижать подпись к низу */
-            text-align: left; /* ВСЁ СТРОГО ПО ЛЕВОМУ КРАЮ */
+            flex-direction: column; 
+            text-align: left; 
         }
 
-        /* Списки и плашки */
+        /* Списки */
         .slide-content ul {
             display: block;
             padding-left: 20px;
@@ -98,14 +104,17 @@
             margin-top: 10px;
         }
         
-        /* Подпись сбоку под текстом (Десктоп) */
+        /* Подпись (Десктоп) */
         .side-caption {
-            margin-top: auto; /* ЖЕСТКО ПАДАЕТ НА САМОЕ ДНО КАРТИНКИ */
+            display: block; 
+            margin-top: auto; 
             padding-top: 20px;
             font-size: 0.85em;
             color: #777;
             font-style: italic;
             font-family: 'Inter', sans-serif;
+            text-transform: none; 
+            letter-spacing: 0;
         }
         
         .slide-image { 
@@ -182,8 +191,8 @@
 
         .slide-image:hover .nav-btn { opacity: 1; }
 
-        .slide-content h1 { font-size: 3.5em; margin-bottom: 20px; }
-        .slide-content h2 { font-size: 2.6em; margin-bottom: 20px; }
+        .slide-content h1 { font-size: 2.8em; margin-bottom: 20px; }
+        .slide-content h2 { font-size: 2.2em; margin-bottom: 20px; }
         .slide-content p { font-size: 1.1em; color: var(--text-light); margin-bottom: 15px; }
         
         .process-list { list-style: none; padding-left: 0; }
@@ -208,9 +217,7 @@
         .inline-prices p { margin-bottom: 5px; font-size: 1em; color: var(--text-dark); }
         .inline-prices strong { color: var(--accent-color); }
 
-        /* ========================================= */
-        /* МОБИЛЬНАЯ ВЕРСИЯ */
-        /* ========================================= */
+        /* Мобилка */
         @media (max-width: 768px) {
             header { flex-direction: column; text-align: center; padding-bottom: 20px; }
             .logo-container { justify-content: center; }
@@ -237,7 +244,12 @@
                 pointer-events: none;
             }
             
-            .side-caption { display: none; }
+            .side-caption { 
+                display: block; 
+                margin-top: 20px; 
+                padding-top: 0;
+            }
+            
             .nav-btn { display: none; }
             
             .slide-content { 
@@ -255,7 +267,7 @@
             }
             .mobile-title-overlay h1, .mobile-title-overlay h2 {
                 color: #FFFFFF; 
-                font-size: 2.2em; 
+                font-size: 1.8em; 
                 margin: 0; 
                 text-shadow: 0 4px 15px rgba(0,0,0,0.8);
             }
@@ -269,8 +281,14 @@
             background-color: var(--header-bg); border-top: 1px solid var(--border-color);
             color: var(--text-dark); text-align: center; padding: 70px 20px 50px; 
         }
-        footer h2 { color: var(--text-dark); font-weight: 300; font-size: 2.4em; margin-bottom: 15px; }
-        footer .footer-subtext { color: var(--text-light); max-width: 600px; margin: 0 auto 30px; font-size: 1.1em; }
+        footer h2 { 
+            color: var(--text-dark); 
+            font-weight: 300; 
+            font-size: 2em; 
+            margin-bottom: 15px; 
+            text-transform: uppercase; 
+        }
+        footer .footer-subtext { color: var(--text-light); max-width: 600px; margin: 0 auto 30px; font-size: 1.1em; text-transform: none;}
         footer .phone { font-size: 1.6em; margin-top: 20px; font-weight: 500; color: var(--text-dark); letter-spacing: 1px;}
         
         footer .social-btns { justify-content: center; margin-bottom: 20px;}
@@ -282,9 +300,6 @@
 </head>
 <body>
 
-    <!-- ===================================================================== -->
-    <!-- БЛОК РЕДАКТИРОВАНИЯ (МЕНЯЙТЕ ТЕКСТ И ФАЙЛЫ ЗДЕСЬ) -->
-    <!-- ===================================================================== -->
     <script>
         const siteData = [
             {
@@ -296,10 +311,10 @@
                 `,
                 images: [
                     { src: "1_1-lodka-volochek.jpg", caption: "Лодка с герба города, Вышний Волочёк" },
-                    { src: "1_2.jpg", caption: "Детали конструкции и тактильные элементы" },
-                    { src: "1_3.jpg", caption: "Объект в вечерней подсветке" },
-                    { src: "1_4.jpg", caption: "Вид с другого ракурса" },
-                    { src: "1_5.jpg", caption: "Взаимодействие с посетителями" }
+                    { src: "1_2.jpg", caption: "Песец вписан в ландшафт бухты Буян острова Беринга" },
+                    { src: "1_3.jpg", caption: "Беседка-гнездо на дереве в Подмосковье" },
+                    { src: "1_4.jpg", caption: "Работа с крупными объемами" },
+                    { src: "1_5.jpg", caption: "" }
                 ]
             },
             {
@@ -311,9 +326,9 @@
                 images: [
                     { src: "2_1-kacheli-istra.jpg", caption: "Апрельский монтаж под Яхромой" },
                     { src: "2_2.jpg", caption: "Процесс сборки на объекте" },
-                    { src: "2_3.jpg", caption: "Подготовка основания" },
+                    { src: "2_3.jpg", caption: "Бурить землю удобнее весной" },
                     { src: "2_4.jpg", caption: "Работа с деревом на месте" },
-                    { src: "2_5.jpg", caption: "Установка элементов качелей" }
+                    { src: "2_5.jpg", caption: "Установка - сразу как земля оттает" }
                 ]
             },
             {
@@ -324,11 +339,14 @@
                     <p><strong>Наш стиль и материалы:</strong> европейский минимализм и эко-подход. Используем нецилиндрованное бревно, природные формы, близость к естественным цветам. Материалы — дуб и нержавейка.</p>
                 `,
                 images: [
-                    { src: "3_1-brevno-dub.jpg", caption: "Острогожский дуб-тонкомер" },
-                    { src: "3_2.jpg", caption: "Отбор качественной древесины" },
-                    { src: "3_3.jpg", caption: "Текстура массива дуба" },
-                    { src: "3_4.jpg", caption: "Заготовка бревна для скульптуры" },
-                    { src: "3_5.jpg", caption: "Естественная фактура материала" }
+                    { src: "3_1-brevno-dub.jpg", caption: "Отбор качественной древесины" },
+                    { src: "3_2.jpg", caption: "Второй этап обработки - рубанок" },
+                    { src: "3_3.jpg", caption: "Конструктор из веток - дерево" },
+                    { src: "3_4.jpg", caption: "Текстура дуба и ясеня" },
+                    { src: "3_5.jpg", caption: "Дикий дуб природная фактура" },
+                    { src: "3_6.jpg", caption: "Дуб после обработки, колерованное масло belinka" },
+                    { src: "3_7.jpg", caption: "Используем местный дуб" },
+                    { src: "3_8.jpg", caption: "Валежник: простота обработки и дикая красота" }
                 ]
             },
             {
@@ -347,10 +365,10 @@
                 `,
                 images: [
                     { src: "4_1-shary-master.jpg", caption: "Скульптуры насекомых для экотропы в Мордовии" },
-                    { src: "4_2.jpg", caption: "Процесс создания формы" },
-                    { src: "4_3.jpg", caption: "Работа с крупными объемами" },
-                    { src: "4_4.jpg", caption: "Шлифовка деталей" },
-                    { src: "4_5.jpg", caption: "Готовые элементы в мастерской" }
+                    { src: "4_2.jpg", caption: "Покрываем дуги террасным маслом" },
+                    { src: "4_3.jpg", caption: "Домик на дереве: зимний монтаж в Михнево" },
+                    { src: "4_4.jpg", caption: "Наносим масло на качели-ложке" },
+                    { src: "4_5.jpg", caption: "" }
                 ]
             },
             {
@@ -361,9 +379,9 @@
                 `,
                 images: [
                     { src: "5_1-turniki-komandory.jpg", caption: "Турники в Бухте Буян, национальный парк Командорские острова" },
-                    { src: "5_2.jpg", caption: "Спортивные элементы на природе" },
-                    { src: "5_3.jpg", caption: "Уличная мебель" },
-                    { src: "5_4.jpg", caption: "Смотровая площадка" },
+                    { src: "5_2.jpg", caption: "Конструктор можно собрать самому" },
+                    { src: "5_3.jpg", caption: "Качели с крышей" },
+                    { src: "5_4.jpg", caption: "Наша типовая детская площадка в подмосковье" },
                     { src: "5_5.jpg", caption: "Элементы благоустройства" }
                 ]
             },
@@ -376,8 +394,8 @@
                 `,
                 images: [
                     { src: "6_1-kacheli-podmoskove.jpg", caption: "Качели в Подмосковье" },
-                    { src: "6_2.jpg", caption: "Беседка из массива дуба" },
-                    { src: "6_3.jpg", caption: "Детская площадка с башней" },
+                    { src: "6_2.jpg", caption: "Игровой объект- детская гусеница" },
+                    { src: "6_3.jpg", caption: "Качели-ложка" },
                     { src: "6_4.jpg", caption: "Садовые скульптуры" },
                     { src: "6_5.jpg", caption: "Уличная мебель для зоны отдыха" }
                 ]
@@ -391,7 +409,7 @@
                 images: [
                     { src: "7_1-mamont-glamping.jpg", caption: "Мамонт без шерсти в Белом Колодце, Воронеж" },
                     { src: "7_2.jpg", caption: "Входная группа для глэмпинга" },
-                    { src: "7_3.jpg", caption: "Смотровая площадка" },
+                    { src: "7_3.jpg", caption: "Кубик - совремнная детская площадка" },
                     { src: "7_4.jpg", caption: "Объект-символ территории" },
                     { src: "7_5.jpg", caption: "Функциональный арт-объект" }
                 ]
@@ -405,7 +423,7 @@
                 images: [
                     { src: "8_1-lodka-park.jpg", caption: "Лодка с герба города, Вышний Волочёк" },
                     { src: "8_2.jpg", caption: "Детская площадка с историей" },
-                    { src: "8_3.jpg", caption: "Интерактивные элементы в парке" },
+                    { src: "8_3.jpg", caption: "Качели на острове Беринга" },
                     { src: "8_4.jpg", caption: "Благоустройство общественной зоны" },
                     { src: "8_5.jpg", caption: "Паблик-арт в городской среде" }
                 ]
@@ -418,8 +436,8 @@
                 `,
                 images: [
                     { src: "9_1-krepost-divnolen.jpg", caption: "Маяцкая крепость, ГМЗ „Дивногорье“" },
-                    { src: "9_2.jpg", caption: "Тематическая лазалка" },
-                    { src: "9_3.jpg", caption: "Элементы для активных игр" },
+                    { src: "9_2.jpg", caption: "Универсальная детская площадка-лазалка" },
+                    { src: "9_3.jpg", caption: "Качели-тарзанка из дикого дуба для активных игр" },
                     { src: "9_4.jpg", caption: "Безопасные конструкции из дерева" },
                     { src: "9_5.jpg", caption: "Интерактивные зоны для детей" }
                 ]
@@ -433,9 +451,9 @@
                 `,
                 images: [
                     { src: "10_1-pesec-komandory.jpg", caption: "Буянский песец, остров Беринга" },
-                    { src: "10_2.jpg", caption: "Скульптура из плавника" },
-                    { src: "10_3.jpg", caption: "Вид на бухту Буян" },
-                    { src: "10_4.jpg", caption: "Функциональные элементы внутри скульптуры" },
+                    { src: "10_2.jpg", caption: "Лодка, место для невербальной коммуникации " },
+                    { src: "10_3.jpg", caption: "Объекты-символы сконструированные из герба города.Бугры и Новосибирск" },
+                    { src: "10_4.jpg", caption: "Крепость - живая исотрия" },
                     { src: "10_5.jpg", caption: "Объект, вписанный в природный ландшафт" }
                 ]
             },
@@ -448,8 +466,8 @@
                 `,
                 images: [
                     { src: "11_1-shuka-tanais.jpg", caption: "Щука для „Поляны сказок“ - принятый эскиз, парк Танаис, Воронеж" },
-                    { src: "11_2.jpg", caption: "Фрезеровка ЧПУ и зеркальная нержавейка" },
-                    { src: "11_3.jpg", caption: "Интеграция голосового помощника" },
+                    { src: "11_2.jpg", caption: "Памятник Гагарину. Посадочный модуль Восток" },
+                    { src: "11_3.jpg", caption: "Коммуникационная труба. Паблик-арт для заправок Газпрома. Что главное для автомобилиста? размять ноги и пообщться." },
                     { src: "11_4.jpg", caption: "Эскиз объекта в парковой среде" },
                     { src: "11_5.jpg", caption: "Сказочный персонаж в современном исполнении" }
                 ]
@@ -461,25 +479,25 @@
                     <p>Опыт с грантами: Фонд Потанина, Президентский фонд природы и др. Если вы подаёте заявку — можем быть подрядчиком (проектирование и производство).</p>
                 `,
                 images: [
-                    { src: "12_1-baba-maslenyca.jpg", caption: "Брёвна из дуба-валежника, крепость из мела. Грант Фонда Потанина" },
-                    { src: "12_2.jpg", caption: "Ресайкл-арт для эко-стенда" },
-                    { src: "12_3.jpg", caption: "Использование сухостоя и плавника" },
-                    { src: "12_4.jpg", caption: "Лаборатория экостроительства" },
-                    { src: "12_5.jpg", caption: "Восстановление леса: высажено >120 000 дубов" }
+                    { src: "12_1-baba-maslenyca.jpg", caption: "Кинетический ленд-арт. Баба на масленицу из подсолнечника" },
+                    { src: "12_2.jpg", caption: "Лаборатория экостроительства" },
+                    { src: "12_3.jpg", caption: "Ресайкл-арт для эко-стенда РЭО на ПМЭФ" },
+                    { src: "12_4.jpg", caption: "Краста природных форм. Ухо из плавника" },
+                    { src: "12_5.jpg", caption: "Крыши из камыша: эстетично, долговечно и аутентично " }
                 ]
             },
             {
                 title: "Концепты и призовые проекты",
                 content: `
-                    <p>Наши объекты — это не просто МАФы, а скульптуры, которые решают коммуникативные задачи и становятся символами мест. Многие из них отмечены на профессиональных конкурсах.</p>
-                    <p><strong>МТК (Микроскоп):</strong> 1-е место в Новосибирске. Огромная лазалка 8 м с лекционным залом внутри.</p>
-                    <p><strong>Дуб Пушкина:</strong> 2-е место на ВДНХ. Тактильная скульптура с аудиосказками и скалодромом.</p>
+                    <p>Наши объекты — это не просто МАФы, а скульптуры, которые решают коммуникативные задачи и становятся символами мест. Некоторые отмечены на профессиональных конкурсах.</p>
+                    <p><strong>МТК (Микроскоп):</strong> 1-е место для Центрального парка в г.Новосибирске. Огромная лазалка 8 м. с лекционным залом внутри.</p>
+                    <p><strong>Дуб Пушкина:</strong> 2-е место на конкурсе "Город детали" на ВДНХ. Тактильная скульптура с аудиосказками и скалодромом.</p>
                     <p><strong>Stone Tower (Тура):</strong> Место для офисной разгрузки. Многоуровневая скамейка, турники, гамаки и смотровая площадка.</p>
                 `,
                 images: [
-                    { src: "13_1.jpg", caption: "1" },
-                    { src: "13_2.jpg", caption: "2" },
-                    { src: "13_3.jpg", caption: "3" },
+                    { src: "13_1.jpg", caption: "Дуб Пушкина. Место встречь и Орел-смотровая на горе Машук. Призовые концепции" },
+                    { src: "13_2.jpg", caption: "Батон. Место для коммуникации и кормления уточек и игровой объект Карп, для набережной р.Карповки" },
+                    { src: "13_3.jpg", caption: "Маяк и Городецкий Конь" },
                     { src: "13_4.jpg", caption: "4" },
                     { src: "13_5.jpg", caption: "5" }
                 ]
@@ -487,17 +505,17 @@
             {
                 title: "Свет, энергия и высокие технологии",
                 content: `
-                    <p>Мы умеем работать не только с деревом, но и с современной инженерией, светом и экологией. Создаем мультисезонные объекты, которые вырабатывают энергию и взаимодействуют с человеком.</p>
+                    <p>Мы умеем работать не только с деревом, но и с современной инженерией, светом и мультимедиа. Создаем объекты, которые вырабатывают энергию и взаимодействуют с человеком голосом.</p>
                     <p><strong>Тригогриб:</strong> Динамо-машина-танцплощадка и «грибной бетон» из мицелия. Архитектура будущего.</p>
-                    <p><strong>Памятник Чайковскому:</strong> Светомузыкальный фонтан-сцена из 9 тысяч полимерных блоков. Визуализация «Лебединого озера».</p>
+                    <p><strong>Памятник Чайковскому:</strong> Светомузыкальный фонтан-сцена из 9 тысяч полимерных блоков. Памятник Чайковскому - визуализация «Лебединого озера».</p>
                     <p><strong>Гейзер:</strong> Мультисезонный фонтан с сенсорным управлением. Зимой превращается в ледяные скульптуры.</p>
                 `,
                 images: [
-                    { src: "14_1.jpg", caption: "1" },
-                    { src: "14_2.jpg", caption: "2" },
-                    { src: "14_3.jpg", caption: "3" },
-                    { src: "14_4.jpg", caption: "4" },
-                    { src: "14_5.jpg", caption: "5" }
+                    { src: "14_1.jpg", caption: "Богатырь на Поляне сказок. Дуб с встроенной мультимедиа и тач-скрином" },
+                    { src: "14_2.jpg", caption: "Современный памятник Гагарину состоит из света и музыки, и еще плавает" },
+                    { src: "14_3.jpg", caption: "Сад камней, интерактивные вандалоустойчивые объекты для города" },
+                    { src: "14_4.jpg", caption: "Микроскоп-телескоп-калейдоскоп. Детская научная площадка для центрального парка третьего города России- Новосибирска. 1-место открытого конкурса." },
+                    { src: "14_5.jpg", caption: "Памятник Чайковскому - тоже состоит из света и музыки. Лебединое озеро и фортепиано открытое для каждого. Конкурсный проект" }
                 ]
             },
             {
@@ -514,8 +532,8 @@
                 `,
                 images: [
                     { src: "15_1-process-komandory.jpg", caption: "Монтаж Буянского Песца на Командорах" },
-                    { src: "15_2.jpg", caption: "Сборка каркаса" },
-                    { src: "15_3.jpg", caption: "Фотоотчет с этапов работ" },
+                    { src: "15_2.jpg", caption: "Тур. Проект офисного симвоического объекта для БЦ «Каменная башня»" },
+                    { src: "15_3.jpg", caption: "Работаем с дубом" },
                     { src: "15_4.jpg", caption: "Установка элементов" },
                     { src: "15_5.jpg", caption: "Подготовка к сдаче объекта" }
                 ]
@@ -524,7 +542,7 @@
                 title: "Обсудим ваш проект",
                 content: `
                     <p>Расскажите о задаче — найдём решение. Пришлите фото участка или референс — в ответ пришлём 3D-эскиз и смету.</p>
-                    <p>Проекты, фото и видео процесса — в Telegram и ВКонтакте. От эскиза до монтажа — один ответственный. Работаем официально.</p>
+                    <p>Проекты, фото и видео процесса — в Telegram и ВКонтакте. От эскиза до монтажа. Работаем по договору, проектируем по нормам безопасности (ГОСТ). Для частных лиц сертификат ТР ЕАЭС не нужен — это делает проект дешевле. Для коммерческих объектов оформим сертификат по запросу.</p>
                     <div class="inline-prices">
                         <p><strong>Ориентиры по стоимости:</strong></p>
                         <p>Скамейки — от 15 000 ₽ | Качели — от 100 000 ₽</p>
@@ -533,18 +551,14 @@
                 `,
                 images: [
                     { src: "16_1-trushevsky-master.jpg", caption: "Монтаж универсальной площадки в Истринском районе" },
-                    { src: "16_2.jpg", caption: "Художник-конструктор Илья" },
-                    { src: "16_3.jpg", caption: "Работа над новым проектом" },
+                    { src: "16_2.jpg", caption: "Художник-конструктор Илья Трушевский" },
+                    { src: "16_3.jpg", caption: "Надзор. Работа над новым проектом" },
                     { src: "16_4.jpg", caption: "В мастерской" },
                     { src: "16_5.jpg", caption: "ЭТОДУБ 2026-2027" }
                 ]
             }
         ];
     </script>
-    <!-- ===================================================================== -->
-    <!-- КОНЕЦ БЛОКА РЕДАКТИРОВАНИЯ -->
-    <!-- ===================================================================== -->
-
 
     <header>
         <div class="logo-container">
@@ -585,7 +599,6 @@
         document.addEventListener("DOMContentLoaded", function() {
             const appContainer = document.getElementById('app');
 
-            // ГЕНЕРАЦИЯ БЛОКОВ
             siteData.forEach((section, index) => {
                 const titleTag = section.isFirst ? 'h1' : 'h2';
                 const mobileTitleClass = section.isFirst ? 'h1' : 'h2';
@@ -612,7 +625,6 @@
                         <div class="slide-content">
                             <${titleTag}>${section.title}</${titleTag}>
                             ${section.content}
-                            <!-- Подпись под текстом -->
                             <div class="side-caption" id="caption-${index}"></div>
                         </div>
                     </div>
@@ -621,7 +633,6 @@
                 appContainer.innerHTML += sectionHtml;
             });
 
-            // ЛОГИКА СЛАЙДЕРА И СИНХРОНИЗАЦИИ ПОДПИСЕЙ
             const sliders = document.querySelectorAll('.auto-slide');
 
             sliders.forEach((slider, index) => {
@@ -629,7 +640,6 @@
                 const nextBtn = slider.parentElement.querySelector('.next-btn');
                 const captionElement = document.getElementById(`caption-${index}`);
                 
-                // Функция обновления подписи
                 const updateCaption = () => {
                     if (!captionElement) return;
                     const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
@@ -641,10 +651,7 @@
                     }
                 };
 
-                // Инициализация первой подписи
                 setTimeout(updateCaption, 100);
-
-                // Обновление подписи при скролле (свайпе)
                 slider.addEventListener('scroll', updateCaption);
 
                 let slideTimer;
@@ -666,7 +673,6 @@
                                 left: nextScroll,
                                 behavior: 'smooth'
                             });
-                            // Подпись обновится через событие scroll
                         }, 4000); 
                     }, 500);
                 };
