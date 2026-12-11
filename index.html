@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЭТОДУБ | Паблик-арт и МАФ из дуба</title>
     
- <!-- ПОЛНЫЙ НАБОР ИКОНОК ДЛЯ ВСЕХ УСТРОЙСТВ -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <!-- ПОЛНЫЙ НАБОР ИКОНОК ДЛЯ ВСЕХ УСТРОЙСТВ -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
         }
         
         .logo-container { display: flex; align-items: center; gap: 15px; }
-        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .logo { font-family: 'Raleway', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--text-dark); text-transform: none; }
         .logo .bold-part { font-weight: 700; } 
         .logo .thin-part { font-weight: 300; font-size: 18px; color: #777777; }
@@ -217,11 +217,28 @@
         .inline-prices p { margin-bottom: 5px; font-size: 1em; color: var(--text-dark); }
         .inline-prices strong { color: var(--accent-color); }
 
-        /* Мобилка */
+        /* ========================================= */
+        /* МОБИЛЬНАЯ ВЕРСИЯ */
+        /* ========================================= */
         @media (max-width: 768px) {
-            header { flex-direction: column; text-align: center; padding-bottom: 20px; }
-            .logo-container { justify-content: center; }
-            
+            header { 
+                flex-direction: column; 
+                text-align: center; 
+                padding: 15px 5%; 
+                gap: 15px; 
+            }
+            .logo-container { 
+                justify-content: center; 
+                width: 100%;
+                margin-bottom: 5px; 
+            }
+            .header-contacts {
+                justify-content: center;
+                width: 100%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
             .slide-section, .slide-section:nth-of-type(even) { 
                 flex-direction: column; 
                 padding: 40px 0; 
@@ -640,6 +657,9 @@
                 const nextBtn = slider.parentElement.querySelector('.next-btn');
                 const captionElement = document.getElementById(`caption-${index}`);
                 
+                // ПРИНУДИТЕЛЬНО СБРАСЫВАЕМ СКРОЛЛ В НАЧАЛО (К ПЕРВОЙ КАРТИНКЕ)
+                slider.scrollLeft = 0;
+
                 const updateCaption = () => {
                     if (!captionElement) return;
                     const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
